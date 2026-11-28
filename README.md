@@ -1,59 +1,33 @@
-# Math Quest 🌲
+# Math Quest
 
-A family-friendly math game built with React and Vite. Designed for homeschool families where kids and parents can all practice mental math at their own level.
+A mental-math trainer for adults: learn the method behind each trick, practise it until it's
+automatic, then mix techniques together. React + Vite, no backend.
 
-## Difficulty Levels
+## What's in it
 
-- **Seedling** (Ages 6-8) - Addition and subtraction with numbers 1-12
-- **Trailblazer** (Ages 9-11) - Addition, subtraction, and multiplication with numbers up to 25
-- **Ranger** (Ages 12+) - All four operations with numbers up to 50 and a tighter time limit
+16 techniques in three groups, each with a lesson (the idea, steps, a worked example you step
+through, why it works, tips, common slips) and generated practice problems with a worked solution
+for every answer.
 
-## Features
+- **Foundations:** left-to-right addition, subtracting by counting up, compensation
+  (49 × 6 = 300 − 6), double and halve, ×5/×25/×50, ×9/×19/×99, ×11, 2-digit × 2-digit by splitting.
+- **Squares:** ending in 5, near 50, near 100, difference of squares (47 × 53 = 50² − 3²).
+- **Everyday:** percentages, tips and splitting bills, quick division, estimating.
 
-- Adaptive difficulty across three profiles
-- Timed rounds with speed bonuses
-- Streak tracking
-- 8 unlockable badges (Sprout, Swift Fox, Mighty Oak, and more)
-- Session summary with accuracy and stats
-- Woodland/nature theme with falling leaf animations
+Practice sets are 10 problems of one technique. **Mixed drill** (20) pulls from the techniques
+you've opened, without telling you which method to use. **Weak spots** (10) leans on the ones that
+need work.
 
-## Getting Started
+**Progress** tracks accuracy and median time per technique (last 20 answers) against a target time,
+marks each one New / Learning / Needs work / Solid, and keeps a session history. It's stored in
+localStorage, so each browser has its own history; export/import JSON moves it between devices.
+
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open `http://localhost:5173` in your browser.
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-The output will be in the `dist` folder, ready to deploy anywhere that serves static files (GitHub Pages, Netlify, Vercel, etc.).
-
-## Deploy to GitHub Pages
-
-1. Install the GitHub Pages plugin:
-
-```bash
-npm install -D vite-plugin-gh-pages
-```
-
-2. Set the `base` in `vite.config.js` to your repo name:
-
-```js
-export default defineConfig({
-  base: '/math-quest/',
-  plugins: [react()],
-})
-```
-
-3. Build and deploy:
-
-```bash
-npm run build
-npx gh-pages -d dist
-```
+`npm run deploy` builds and copies `dist/` to `~/Sites/math-quest` (served on the Mac mini; see
+CLAUDE.md).
