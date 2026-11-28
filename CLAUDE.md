@@ -48,8 +48,8 @@ React 18 + Vite 6, no backend, no tests. Public repo.
 
 Priority order. Last updated 2026-11-28.
 
-1. **Waiting on Mario:** merge PR "Rework Math Quest into an adult mental-math trainer" and the Springboard
-   tile PR, then use it for a week and say which techniques feel thin or missing.
+1. **Waiting on Mario:** use it for a week and say which techniques feel thin or missing. (Rework merged
+   and deployed 2026-11-28: PR #1, springboard PR #10.)
 2. Ideas, not started:
    - More techniques: multiplying by 12/15 (×10 + ×2, ×10 + half), "what % of x is y", squaring any
      2-digit number (round to the nearest 10 and correct), cross-multiplication for 2×2, division
