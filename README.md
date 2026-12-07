@@ -29,5 +29,5 @@ npm install
 npm run dev
 ```
 
-`npm run deploy` builds and copies `dist/` to `~/Sites/math-quest` (served on the Mac mini; see
-CLAUDE.md).
+`npm run deploy` builds and copies `dist/` to `~/Sites/math-quest` with `deploy-static` from devkit
+(served on the Mac mini; see CLAUDE.md).
