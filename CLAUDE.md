@@ -9,13 +9,16 @@ React 18 + Vite 6, no backend, no tests. Public repo.
 
 - Dev: `npm run dev`.
 - Hosted on the Mac mini (`shady-mac-mini`): https://shady-mac-mini.taila545c3.ts.net:8450 (tailnet only).
-  - `npm run deploy` builds and rsyncs `dist/` to `~/Sites/math-quest/`. Hard-reload after; the bundle
-    name (`assets/index-<hash>.js`) changes every build, so compare it with `curl -s http://127.0.0.1:5580/`.
-  - LaunchAgent `com.webdevmario.math-quest` (copy in `deploy/`, installed in `~/Library/LaunchAgents/`)
-    runs `python3 -m http.server 5580 --bind 127.0.0.1` on `~/Sites/math-quest`. Same pattern as Recall
-    (:8449) and Word Quest.
+  - Deploys and the LaunchAgent use devkit (`~/Documents/development/projects/devkit`, private; its tools
+    are on PATH in `~/.local/bin`). Moved onto it 2026-12-06.
+  - `npm run deploy` builds and runs `deploy-static math-quest`, which copies `dist/` to
+    `~/Sites/math-quest/` and prints the bundle name. Hard-reload after; compare that bundle name
+    (`assets/index-<hash>.js`) with `curl -s http://127.0.0.1:5580/`.
+  - LaunchAgent `com.webdevmario.math-quest` (template in `scripts/launchd/`) runs devkit's `serve-spa` on
+    127.0.0.1:5580 for `~/Sites/math-quest`. Install or reinstall after changing the template:
+    `install-agent com.webdevmario.math-quest`.
   - `tailscale serve --bg --https=8450 http://127.0.0.1:5580` adds HTTPS on the tailnet.
-  - Logs: `~/Library/Logs/math-quest.log`.
+  - Logs: `~/Library/Logs/math-quest/serve.log`.
 - Springboard tile: Learning category in `~/Documents/development/projects/springboard/public/apps.json`
   (and `dist/apps.json`, which is gitignored and edited in place).
 
