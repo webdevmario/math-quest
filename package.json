@@ -30,5 +30,8 @@
     "prettier": "^3.10.3",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "fsevents": false
   }
 }
