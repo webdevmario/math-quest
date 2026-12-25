@@ -1,6 +1,15 @@
 import { useRef, useState } from "react";
 import { GROUPS, TECHNIQUES, BY_ID } from "../techniques.js";
-import { useData, allStats, streak, STATUS_LABEL, exportJSON, importJSON, resetAll } from "../store.js";
+import {
+  useData,
+  allStats,
+  streak,
+  STATUS_LABEL,
+  exportJSON,
+  importJSON,
+  readExport,
+  resetAll,
+} from "../store.js";
 import { Dots, pct, secs } from "../ui.jsx";
 
 const KIND = { technique: "Practice", mixed: "Mixed drill", weak: "Weak spots" };
@@ -29,7 +38,17 @@ export default function Progress() {
     const file = e.target.files[0];
     if (!file) return;
     try {
-      setMsg(importJSON(await file.text()) ? "Imported." : "Imported, but only until you close this page.");
+      const text = await file.text();
+      readExport(text); // a wrong file says so before the question
+      const hasProgress = total > 0 || d.sessions.length > 0 || Object.keys(d.seen).length > 0;
+      if (
+        hasProgress &&
+        !confirm(
+          "Replace all Math Quest progress on this device with this file? This can't be undone (export first if you want a copy).",
+        )
+      )
+        setMsg("Import canceled. Your progress is unchanged.");
+      else setMsg(importJSON(text) ? "Imported." : "Imported, but only until you close this page.");
     } catch (err) {
       setMsg(`Couldn't import: ${err.message}`);
     }
