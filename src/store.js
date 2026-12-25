@@ -109,11 +109,16 @@ export function exportJSON() {
   return JSON.stringify(data, null, 2);
 }
 
-/** Replaces what's here with an export. Throws if the file isn't one; false if the browser couldn't keep it. */
-export function importJSON(text) {
+/** The progress in an export file. Throws if the file isn't one. */
+export function readExport(text) {
   const d = parse(text);
   if (!d) throw new Error("that isn't a Math Quest export.");
-  return write(d);
+  return d;
+}
+
+/** Replaces what's here with an export. Throws if the file isn't one; false if the browser couldn't keep it. */
+export function importJSON(text) {
+  return write(readExport(text));
 }
 
 export function resetAll() {

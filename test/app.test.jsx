@@ -149,6 +149,25 @@ test("importing says whether it worked", async () => {
   await waitFor(() => expect(saved().attempts).toHaveLength(1));
 });
 
+test("importing over saved progress asks first", async () => {
+  importJSON(JSON.stringify({ version: 1, attempts: [{ t: "times-11", ms: 1, at: 1 }] }));
+  const user = open("#/progress");
+  const ask = vi.fn(() => false);
+  vi.stubGlobal("confirm", ask);
+  const picker = document.querySelector("input[type=file]");
+  await user.upload(picker, file("nope"));
+  await screen.findByText("Couldn't import: that isn't a Math Quest export.");
+  expect(ask).not.toHaveBeenCalled();
+  const other = JSON.stringify({ version: 1, attempts: [] });
+  await user.upload(picker, file(other));
+  await screen.findByText("Import canceled. Your progress is unchanged.");
+  expect(saved().attempts).toHaveLength(1);
+  ask.mockReturnValue(true);
+  await user.upload(picker, file(other));
+  await screen.findByText("Imported.");
+  expect(saved().attempts).toHaveLength(0);
+});
+
 test("clearing progress asks first", async () => {
   localStorage.setItem(KEY, JSON.stringify({ version: 1, attempts: [{ t: "times-11", ms: 1, at: 1 }] }));
   window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
