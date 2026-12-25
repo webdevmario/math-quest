@@ -16,6 +16,7 @@ export function Dots({ attempts }) {
   return (
     <span
       className="dots"
+      role="img"
       aria-label={`${attempts.filter((a) => a.ok && !a.hint).length} of ${attempts.length} right`}
     >
       {attempts.map((a, i) => (

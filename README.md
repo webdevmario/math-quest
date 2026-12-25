@@ -31,3 +31,5 @@ npm run dev
 
 `npm run deploy` builds and copies `dist/` to `~/Sites/math-quest` with `deploy-static` from devkit
 (served on the Mac mini; see CLAUDE.md).
+
+`npm run validate` runs lint, the formatting check and the tests.

@@ -19,7 +19,8 @@ export default function Practice({ mode, techId }) {
   const data = useData();
   const count = COUNTS[mode];
   // Weights are fixed when the set starts, so answers during the set don't reshuffle it.
-  const weights = useMemo(() => (mode === "technique" ? null : drillWeights(data, mode)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps -- only when the set starts
+  const weights = useMemo(() => (mode === "technique" ? null : drillWeights(data, mode)), []);
   const pickTech = () => (mode === "technique" ? techId : weightedPick(weights));
 
   const sessionId = useRef(Date.now().toString(36));
@@ -51,7 +52,8 @@ export default function Practice({ mode, techId }) {
   };
 
   // Leaving mid-set still records what was answered.
-  useEffect(() => () => saveSession(resultsRef.current), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps -- only on the way out
+  useEffect(() => () => saveSession(resultsRef.current), []);
 
   useEffect(() => {
     if (phase !== "question") return;
@@ -59,9 +61,11 @@ export default function Practice({ mode, techId }) {
     return () => clearInterval(iv);
   }, [phase, problem]);
 
+  // The input is gone while the results show, so "Go again" needs this as much as the first problem.
+  const done = phase === "done";
   useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
+    if (!done) inputRef.current?.focus();
+  }, [done]);
 
   const answer = (giveUp = false) => {
     const value = giveUp ? null : parseAnswer(input);
@@ -103,6 +107,7 @@ export default function Practice({ mode, techId }) {
     setHints(0);
     setPhase("question");
     setStartedAt(performance.now());
+    setNow(performance.now());
   };
 
   const onSubmit = (e) => {
@@ -115,7 +120,7 @@ export default function Practice({ mode, techId }) {
   const title = mode === "technique" ? BY_ID[techId].name : TITLES[mode];
   const backHref = mode === "technique" ? `#/learn/${techId}` : "#/";
 
-  if (phase === "done") return <Summary {...{ results, mode, techId, title, restart, backHref }} />;
+  if (done) return <Summary {...{ results, mode, techId, title, restart, backHref }} />;
 
   const last = results[results.length - 1];
   const elapsed = (now - startedAt) / 1000;

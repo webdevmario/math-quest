@@ -29,8 +29,7 @@ export default function Progress() {
     const file = e.target.files[0];
     if (!file) return;
     try {
-      importJSON(await file.text());
-      setMsg("Imported.");
+      setMsg(importJSON(await file.text()) ? "Imported." : "Imported, but only until you close this page.");
     } catch (err) {
       setMsg(`Couldn't import: ${err.message}`);
     }
@@ -163,7 +162,9 @@ export default function Progress() {
           </button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
         </div>
-        {msg && <p className="small">{msg}</p>}
+        <p className="small" role="status">
+          {msg}
+        </p>
       </div>
     </div>
   );
