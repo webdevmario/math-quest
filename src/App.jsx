@@ -25,8 +25,10 @@ export default function App() {
   const [page, arg] = useRoute();
   let screen;
   if (page === "learn" && BY_ID[arg]) screen = <Lesson id={arg} />;
-  else if (page === "practice" && BY_ID[arg]) screen = <Practice key={`t-${arg}`} mode="technique" techId={arg} />;
-  else if (page === "drill" && (arg === "mixed" || arg === "weak")) screen = <Practice key={arg} mode={arg} />;
+  else if (page === "practice" && BY_ID[arg])
+    screen = <Practice key={`t-${arg}`} mode="technique" techId={arg} />;
+  else if (page === "drill" && (arg === "mixed" || arg === "weak"))
+    screen = <Practice key={arg} mode={arg} />;
   else if (page === "progress") screen = <Progress />;
   else screen = <Home />;
 

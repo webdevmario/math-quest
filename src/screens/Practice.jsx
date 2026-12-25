@@ -137,15 +137,25 @@ export default function Practice({ mode, techId }) {
 
       <form className="card problem" onSubmit={onSubmit} autoComplete="off">
         <div className="problem-meta">
-          {mode !== "technique" && phase === "feedback" ? <span className="eyebrow">{tech.name}</span> : <span />}
+          {mode !== "technique" && phase === "feedback" ? (
+            <span className="eyebrow">{tech.name}</span>
+          ) : (
+            <span />
+          )}
           {phase === "question" && (
             <span className={`timer ${overTarget ? "over" : ""}`}>
               {elapsed.toFixed(1)}s<span className="muted"> / {tech.target}s</span>
             </span>
           )}
         </div>
-        <div className={`prompt ${problem.prompt.length > 34 ? "long" : problem.prompt.length > 16 ? "mid" : ""}`}>{problem.prompt}</div>
-        {problem.kind === "estimate" && phase === "question" && <div className="muted small center">Within {ESTIMATE_TOLERANCE * 100}% counts</div>}
+        <div
+          className={`prompt ${problem.prompt.length > 34 ? "long" : problem.prompt.length > 16 ? "mid" : ""}`}
+        >
+          {problem.prompt}
+        </div>
+        {problem.kind === "estimate" && phase === "question" && (
+          <div className="muted small center">Within {ESTIMATE_TOLERANCE * 100}% counts</div>
+        )}
 
         <div className={`answer-row ${nudge ? "nudge" : ""}`}>
           {problem.kind === "money" && <span className="unit">$</span>}
@@ -182,7 +192,13 @@ export default function Practice({ mode, techId }) {
         ) : (
           <div className="feedback">
             <div className={`verdict ${last.ok ? "right" : "wrong"}`}>
-              {last.ok ? (last.hint ? "Right, with a hint" : "Right") : last.gaveUp ? "Here's how" : "Not quite"}
+              {last.ok
+                ? last.hint
+                  ? "Right, with a hint"
+                  : "Right"
+                : last.gaveUp
+                  ? "Here's how"
+                  : "Not quite"}
               <span className="muted">
                 {" "}
                 · {displayAnswer(problem)}

@@ -14,7 +14,10 @@ export function Steps({ steps, shown = steps.length }) {
 // Last answers as a strip of dots: green right, amber right-with-hint, red wrong.
 export function Dots({ attempts }) {
   return (
-    <span className="dots" aria-label={`${attempts.filter((a) => a.ok && !a.hint).length} of ${attempts.length} right`}>
+    <span
+      className="dots"
+      aria-label={`${attempts.filter((a) => a.ok && !a.hint).length} of ${attempts.length} right`}
+    >
       {attempts.map((a, i) => (
         <i key={i} className={a.ok ? (a.hint ? "hint" : "ok") : "bad"} />
       ))}
