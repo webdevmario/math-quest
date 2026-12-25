@@ -3,7 +3,7 @@
 Adult mental-math trainer for Mario: technique lessons, practice sets, mixed drills, and progress
 per technique. Reworked 2026-11-28 from a kids' timed quiz (Seedling/Trailblazer/Ranger, badges,
 falling leaves; all removed). Kids' math facts live in Tater Tot Brain Gym, so this one stays adult.
-React 18 + Vite 6, no backend. **Public repo:** no hostnames or personal details.
+React 19 + Vite 8, no backend. **Public repo:** no hostnames or personal details.
 
 ## Run and deploy
 
@@ -68,4 +68,4 @@ Priority order. Last updated 2026-12-24.
    - A daily 5-minute warm-up (spaced: oldest-practised Solid techniques plus weak ones).
 
 Code standards are done ([PR #6](https://github.com/webdevmario/math-quest/pull/6), 2026-12-24): formatting, lint, checks on
-GitHub, clear messages when something fails, and the first tests. Dependency upgrades come later.
+GitHub, clear messages when something fails, and the first tests. Dependencies are up to date (2026-12-24).
