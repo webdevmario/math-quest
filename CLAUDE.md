@@ -3,12 +3,12 @@
 Adult mental-math trainer for Mario: technique lessons, practice sets, mixed drills, and progress
 per technique. Reworked 2026-11-28 from a kids' timed quiz (Seedling/Trailblazer/Ranger, badges,
 falling leaves; all removed). Kids' math facts live in Tater Tot Brain Gym, so this one stays adult.
-React 18 + Vite 6, no backend, no tests. Public repo.
+React 18 + Vite 6, no backend. **Public repo:** no hostnames or personal details.
 
 ## Run and deploy
 
 - Dev: `npm run dev`.
-- Hosted on the Mac mini (`shady-mac-mini`): https://shady-mac-mini.taila545c3.ts.net:8450 (tailnet only).
+- Hosted on the Mac mini (port 8450, tailnet only; the full address is on the Springboard tile).
   - Deploys and the LaunchAgent use devkit (`~/Documents/development/projects/devkit`, private; its tools
     are on PATH in `~/.local/bin`). Moved onto it 2026-12-06.
   - `npm run deploy` builds and runs `deploy-static math-quest`, which copies `dist/` to
@@ -39,17 +39,24 @@ React 18 + Vite 6, no backend, no tests. Public repo.
 - Practice keeps one input mounted (read-only during feedback) and focuses it inside the Next tap, so
   the phone keyboard stays up between problems. Enter checks, Enter again goes to the next problem.
 
+## Code standards
+
+Rules: `~/Documents/claude/projects/code-standards/core.md`. `npm run format` writes the shared Prettier formatting (110
+characters). `npm run validate` runs lint (Oxlint, shared rules), formatting and the tests; it passes before every commit, and
+GitHub runs it plus the build on every PR.
+
 ## Gotchas
 
-- Generator check: run every `gen()` a few thousand times and evaluate the prompt independently. The
-  2026-11-28 version of that script (in a session scratchpad, not the repo) found 0 mismatches over
-  48,000 problems. Worth turning into a Vitest test if the technique list grows.
+- `test/techniques.test.js` works out 1,000 problems of every technique from the prompt's text alone. A technique with a new
+  kind of prompt needs a line in its `solve()`.
+- Everything saved goes through `write()` in `src/store.js`. It keeps going from memory when the browser can't save, and
+  `useSaveFailed()` is what puts the message on the page. Unreadable progress is set aside under `mathquest.v1.unreadable`.
 - The built-in browser pane blocks sub-resources from the tailnet host; verify the served build at
   http://127.0.0.1:5580 instead.
 
 ## Open work
 
-Priority order. Last updated 2026-11-28.
+Priority order. Last updated 2026-12-24.
 
 1. **Waiting on Mario:** use it for a week and say which techniques feel thin or missing. (Rework merged
    and deployed 2026-11-28: PR #1, springboard PR #10.)
@@ -59,4 +66,6 @@ Priority order. Last updated 2026-11-28.
      with remainders, Fahrenheit/Celsius and unit conversions.
    - A difficulty level per technique (bigger numbers once it's Solid).
    - A daily 5-minute warm-up (spaced: oldest-practised Solid techniques plus weak ones).
-   - Turn the generator check into `npm test` (Vitest).
+
+Code standards are done ([PR #6](https://github.com/webdevmario/math-quest/pull/6), 2026-12-24): formatting, lint, checks on
+GitHub, clear messages when something fails, and the first tests. Dependency upgrades come later.

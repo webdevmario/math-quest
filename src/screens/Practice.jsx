@@ -19,7 +19,8 @@ export default function Practice({ mode, techId }) {
   const data = useData();
   const count = COUNTS[mode];
   // Weights are fixed when the set starts, so answers during the set don't reshuffle it.
-  const weights = useMemo(() => (mode === "technique" ? null : drillWeights(data, mode)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps -- only when the set starts
+  const weights = useMemo(() => (mode === "technique" ? null : drillWeights(data, mode)), []);
   const pickTech = () => (mode === "technique" ? techId : weightedPick(weights));
 
   const sessionId = useRef(Date.now().toString(36));
@@ -51,7 +52,8 @@ export default function Practice({ mode, techId }) {
   };
 
   // Leaving mid-set still records what was answered.
-  useEffect(() => () => saveSession(resultsRef.current), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps -- only on the way out
+  useEffect(() => () => saveSession(resultsRef.current), []);
 
   useEffect(() => {
     if (phase !== "question") return;
@@ -59,9 +61,11 @@ export default function Practice({ mode, techId }) {
     return () => clearInterval(iv);
   }, [phase, problem]);
 
+  // The input is gone while the results show, so "Go again" needs this as much as the first problem.
+  const done = phase === "done";
   useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
+    if (!done) inputRef.current?.focus();
+  }, [done]);
 
   const answer = (giveUp = false) => {
     const value = giveUp ? null : parseAnswer(input);
@@ -103,6 +107,7 @@ export default function Practice({ mode, techId }) {
     setHints(0);
     setPhase("question");
     setStartedAt(performance.now());
+    setNow(performance.now());
   };
 
   const onSubmit = (e) => {
@@ -115,7 +120,7 @@ export default function Practice({ mode, techId }) {
   const title = mode === "technique" ? BY_ID[techId].name : TITLES[mode];
   const backHref = mode === "technique" ? `#/learn/${techId}` : "#/";
 
-  if (phase === "done") return <Summary {...{ results, mode, techId, title, restart, backHref }} />;
+  if (done) return <Summary {...{ results, mode, techId, title, restart, backHref }} />;
 
   const last = results[results.length - 1];
   const elapsed = (now - startedAt) / 1000;
@@ -137,15 +142,25 @@ export default function Practice({ mode, techId }) {
 
       <form className="card problem" onSubmit={onSubmit} autoComplete="off">
         <div className="problem-meta">
-          {mode !== "technique" && phase === "feedback" ? <span className="eyebrow">{tech.name}</span> : <span />}
+          {mode !== "technique" && phase === "feedback" ? (
+            <span className="eyebrow">{tech.name}</span>
+          ) : (
+            <span />
+          )}
           {phase === "question" && (
             <span className={`timer ${overTarget ? "over" : ""}`}>
               {elapsed.toFixed(1)}s<span className="muted"> / {tech.target}s</span>
             </span>
           )}
         </div>
-        <div className={`prompt ${problem.prompt.length > 34 ? "long" : problem.prompt.length > 16 ? "mid" : ""}`}>{problem.prompt}</div>
-        {problem.kind === "estimate" && phase === "question" && <div className="muted small center">Within {ESTIMATE_TOLERANCE * 100}% counts</div>}
+        <div
+          className={`prompt ${problem.prompt.length > 34 ? "long" : problem.prompt.length > 16 ? "mid" : ""}`}
+        >
+          {problem.prompt}
+        </div>
+        {problem.kind === "estimate" && phase === "question" && (
+          <div className="muted small center">Within {ESTIMATE_TOLERANCE * 100}% counts</div>
+        )}
 
         <div className={`answer-row ${nudge ? "nudge" : ""}`}>
           {problem.kind === "money" && <span className="unit">$</span>}
@@ -182,7 +197,13 @@ export default function Practice({ mode, techId }) {
         ) : (
           <div className="feedback">
             <div className={`verdict ${last.ok ? "right" : "wrong"}`}>
-              {last.ok ? (last.hint ? "Right, with a hint" : "Right") : last.gaveUp ? "Here's how" : "Not quite"}
+              {last.ok
+                ? last.hint
+                  ? "Right, with a hint"
+                  : "Right"
+                : last.gaveUp
+                  ? "Here's how"
+                  : "Not quite"}
               <span className="muted">
                 {" "}
                 · {displayAnswer(problem)}

@@ -17,9 +17,17 @@ const sign = (d) => (d < 0 ? "−" : "+");
 const order = (a, b) => (chance(0.5) ? `${fmt(a)} × ${fmt(b)}` : `${fmt(b)} × ${fmt(a)}`);
 
 export const GROUPS = [
-  { id: "foundations", label: "Foundations", blurb: "Adding, subtracting and multiplying without carrying digits on paper." },
+  {
+    id: "foundations",
+    label: "Foundations",
+    blurb: "Adding, subtracting and multiplying without carrying digits on paper.",
+  },
   { id: "squares", label: "Squares", blurb: "Patterns that make squaring and near-square products instant." },
-  { id: "everyday", label: "Everyday", blurb: "Percentages, tips, splitting and estimating: the math you actually meet." },
+  {
+    id: "everyday",
+    label: "Everyday",
+    blurb: "Percentages, tips, splitting and estimating: the math you actually meet.",
+  },
 ];
 
 export const TECHNIQUES = [
@@ -38,10 +46,14 @@ export const TECHNIQUES = [
         "Add the tens.",
         "Add the ones.",
       ],
-      example: { prompt: "467 + 285", steps: ["Break 285 into 200 + 80 + 5", "467 + 200 = 667", "667 + 80 = 747", "747 + 5 = 752"], answer: "752" },
+      example: {
+        prompt: "467 + 285",
+        steps: ["Break 285 into 200 + 80 + 5", "467 + 200 = 667", "667 + 80 = 747", "747 + 5 = 752"],
+        answer: "752",
+      },
       why: "Addition can be done in any order, so 467 + 285 = 467 + 200 + 80 + 5. Going big to small means you know the rough size of the answer from the first step, and you only ever hold one number.",
       tips: [
-        "Say the running total out loud (or in your head): \"six sixty-seven, seven forty-seven, seven fifty-two.\"",
+        'Say the running total out loud (or in your head): "six sixty-seven, seven forty-seven, seven fifty-two."',
         "If a part of the second number is close to a round number, use compensation instead: + 298 is + 300 − 2.",
         "Works the same for money: $34.75 + $18.50 → 52.75 → 53.25.",
       ],
@@ -77,14 +89,20 @@ export const TECHNIQUES = [
         "Hop from there to the bigger number.",
         "Add the hops together.",
       ],
-      example: { prompt: "512 − 278", steps: ["Count up from 278 to 512", "278 → 300 is +22", "300 → 512 is +212", "22 + 212 = 234"], answer: "234" },
+      example: {
+        prompt: "512 − 278",
+        steps: ["Count up from 278 to 512", "278 → 300 is +22", "300 → 512 is +212", "22 + 212 = 234"],
+        answer: "234",
+      },
       why: "a − b is how far you travel from b to a. Splitting the trip at a round number keeps every hop free of borrowing.",
       tips: [
         "Shortcut for 1,000 − x (or 100, 10,000): every digit from 9, the last from 10. 1,000 − 387: 9−3, 9−8, 10−7 = 613.",
         "Small gaps across a hundred are fastest this way: 403 − 396 is 4 + 3 = 7.",
         "For change: $20 − $13.65 → 13.65 to 14 is 35¢, 14 to 20 is $6, so $6.35.",
       ],
-      watch: ["The \"9s and a 10\" rule needs the number to end in a non-zero digit. For 1,000 − 380, do 100 − 38 = 62, then add the zero: 620."],
+      watch: [
+        'The "9s and a 10" rule needs the number to end in a non-zero digit. For 1,000 − 380, do 100 − 38 = 62, then add the zero: 620.',
+      ],
     },
     gen() {
       if (chance(0.3)) {
@@ -97,7 +115,9 @@ export const TECHNIQUES = [
         const out = digits.map((d, i) => (i === digits.length - 1 ? 10 - d : 9 - d));
         const steps = [
           "Every digit from 9, the last one from 10",
-          ...digits.map((d, i) => (i === digits.length - 1 ? `10 − ${d} = ${out[i]}` : `9 − ${d} = ${out[i]}`)),
+          ...digits.map((d, i) =>
+            i === digits.length - 1 ? `10 − ${d} = ${out[i]}` : `9 − ${d} = ${out[i]}`,
+          ),
           `Read it off: ${fmt(big - b)}`,
         ];
         return { prompt: `${fmt(big)} − ${fmt(b)}`, answer: big - b, steps };
@@ -138,7 +158,11 @@ export const TECHNIQUES = [
         "Work out the correction: 1 × 6 = 6.",
         "Apply it: 300 − 6 = 294.",
       ],
-      example: { prompt: "49 × 6", steps: ["49 is 50 − 1", "50 × 6 = 300", "1 × 6 = 6", "300 − 6 = 294"], answer: "294" },
+      example: {
+        prompt: "49 × 6",
+        steps: ["49 is 50 − 1", "50 × 6 = 300", "1 × 6 = 6", "300 − 6 = 294"],
+        answer: "294",
+      },
       why: "49 × 6 = (50 − 1) × 6 = 50 × 6 − 1 × 6. For addition, + 198 = + 200 − 2. You're borrowing a round number and paying it back.",
       tips: [
         "Multiplying: the correction is multiplied too. 198 × 4 = 800 − 8, not 800 − 2.",
@@ -146,7 +170,9 @@ export const TECHNIQUES = [
         "Subtracting: 512 − 98 = 512 − 100 + 2 = 414 (you took away too much, so give some back).",
         "Prices: 4 items at $2.99 = $12 − 4¢ = $11.96.",
       ],
-      watch: ["Direction of the fix trips people up. If you rounded up, take back; if you rounded down, add on. For subtraction it flips."],
+      watch: [
+        "Direction of the fix trips people up. If you rounded up, take back; if you rounded down, add on. For subtraction it flips.",
+      ],
     },
     gen() {
       const roll = Math.random();
@@ -172,14 +198,22 @@ export const TECHNIQUES = [
         return {
           prompt: `${a} + ${b}`,
           answer: a + b,
-          steps: [`${b} is ${round} − ${d}`, `${a} + ${round} = ${fmt(a + round)}`, `${fmt(a + round)} − ${d} = ${fmt(a + b)}`],
+          steps: [
+            `${b} is ${round} − ${d}`,
+            `${a} + ${round} = ${fmt(a + round)}`,
+            `${fmt(a + round)} − ${d} = ${fmt(a + b)}`,
+          ],
         };
       }
       const a = r(b + 60, b + 900);
       return {
         prompt: `${fmt(a)} − ${b}`,
         answer: a - b,
-        steps: [`${b} is ${round} − ${d}`, `${fmt(a)} − ${round} = ${fmt(a - round)}`, `You took away ${d} too many, so add ${d} back: ${fmt(a - b)}`],
+        steps: [
+          `${b} is ${round} − ${d}`,
+          `${fmt(a)} − ${round} = ${fmt(a - round)}`,
+          `You took away ${d} too many, so add ${d} back: ${fmt(a - b)}`,
+        ],
       };
     },
   },
@@ -197,7 +231,11 @@ export const TECHNIQUES = [
         "Repeat until one factor ends in 0 (or the problem looks easy).",
         "Multiply.",
       ],
-      example: { prompt: "35 × 14", steps: ["Halve 14, double 35", "35 × 14 = 70 × 7", "70 × 7 = 490"], answer: "490" },
+      example: {
+        prompt: "35 × 14",
+        steps: ["Halve 14, double 35", "35 × 14 = 70 × 7", "70 × 7 = 490"],
+        answer: "490",
+      },
       why: "(a × 2) × (b ÷ 2) = a × b. Doubling a number ending in 5 makes it end in 0, which is easy to multiply.",
       tips: [
         "16 × 25 → 8 × 50 → 4 × 100 = 400.",
@@ -216,7 +254,8 @@ export const TECHNIQUES = [
         b = 2 * r(3, 24);
       }
       const steps = [`Halve ${b}, double ${a}`];
-      let x = a, y = b;
+      let x = a,
+        y = b;
       while (x % 10 !== 0 && y % 2 === 0) {
         steps.push(`${x} × ${y} = ${x * 2} × ${y / 2}`);
         x *= 2;
@@ -239,7 +278,11 @@ export const TECHNIQUES = [
         "× 50 = × 100, then halve.",
         "× 25 = × 100, then halve twice (÷ 4).",
       ],
-      example: { prompt: "68 × 25", steps: ["× 25 = × 100 ÷ 4", "68 × 100 = 6,800", "Halve: 3,400", "Halve again: 1,700"], answer: "1,700" },
+      example: {
+        prompt: "68 × 25",
+        steps: ["× 25 = × 100 ÷ 4", "68 × 100 = 6,800", "Halve: 3,400", "Halve again: 1,700"],
+        answer: "1,700",
+      },
       why: "5 = 10 ÷ 2, 50 = 100 ÷ 2, 25 = 100 ÷ 4. Adding zeros and halving are both easier than multiplying.",
       tips: [
         "Halve first if the number is even: 86 × 5 = 43 × 10 = 430.",
@@ -252,18 +295,31 @@ export const TECHNIQUES = [
       const roll = Math.random();
       if (roll < 0.4) {
         const n = chance(0.6) ? r(14, 98) : r(102, 498);
-        return { prompt: order(n, 5), answer: n * 5, steps: ["× 5 = × 10, then halve", `${n} × 10 = ${fmt(n * 10)}`, `Halve: ${fmt(n * 5)}`] };
+        return {
+          prompt: order(n, 5),
+          answer: n * 5,
+          steps: ["× 5 = × 10, then halve", `${n} × 10 = ${fmt(n * 10)}`, `Halve: ${fmt(n * 5)}`],
+        };
       }
       if (roll < 0.75) {
         const n = r(12, 96);
         return {
           prompt: order(n, 25),
           answer: n * 25,
-          steps: ["× 25 = × 100 ÷ 4", `${n} × 100 = ${fmt(n * 100)}`, `Halve: ${fmt(n * 50)}`, `Halve again: ${fmt(n * 25)}`],
+          steps: [
+            "× 25 = × 100 ÷ 4",
+            `${n} × 100 = ${fmt(n * 100)}`,
+            `Halve: ${fmt(n * 50)}`,
+            `Halve again: ${fmt(n * 25)}`,
+          ],
         };
       }
       const n = r(12, 98);
-      return { prompt: order(n, 50), answer: n * 50, steps: ["× 50 = × 100, then halve", `${n} × 100 = ${fmt(n * 100)}`, `Halve: ${fmt(n * 50)}`] };
+      return {
+        prompt: order(n, 50),
+        answer: n * 50,
+        steps: ["× 50 = × 100, then halve", `${n} × 100 = ${fmt(n * 100)}`, `Halve: ${fmt(n * 50)}`],
+      };
     },
   },
   {
@@ -279,7 +335,11 @@ export const TECHNIQUES = [
         "× 99: add two zeros, subtract the number.",
         "× 19: double, add a zero, subtract the number.",
       ],
-      example: { prompt: "36 × 99", steps: ["× 99 = × 100 − × 1", "36 × 100 = 3,600", "3,600 − 36 = 3,564"], answer: "3,564" },
+      example: {
+        prompt: "36 × 99",
+        steps: ["× 99 = × 100 − × 1", "36 × 100 = 3,600", "3,600 − 36 = 3,564"],
+        answer: "3,564",
+      },
       why: "It's compensation with a fixed pattern: n × 99 = n × 100 − n.",
       tips: [
         "n × 99 for two-digit n: the answer starts with n − 1 and ends with 100 − n. 36 × 99 → 35 | 64 = 3,564.",
@@ -292,14 +352,30 @@ export const TECHNIQUES = [
       const roll = Math.random();
       if (roll < 0.45) {
         const n = chance(0.7) ? r(13, 98) : r(102, 499);
-        return { prompt: order(n, 9), answer: n * 9, steps: ["× 9 = × 10 − × 1", `${n} × 10 = ${fmt(n * 10)}`, `${fmt(n * 10)} − ${n} = ${fmt(n * 9)}`] };
+        return {
+          prompt: order(n, 9),
+          answer: n * 9,
+          steps: ["× 9 = × 10 − × 1", `${n} × 10 = ${fmt(n * 10)}`, `${fmt(n * 10)} − ${n} = ${fmt(n * 9)}`],
+        };
       }
       if (roll < 0.85) {
         const n = r(12, 98);
-        return { prompt: order(n, 99), answer: n * 99, steps: ["× 99 = × 100 − × 1", `${n} × 100 = ${fmt(n * 100)}`, `${fmt(n * 100)} − ${n} = ${fmt(n * 99)}`] };
+        return {
+          prompt: order(n, 99),
+          answer: n * 99,
+          steps: [
+            "× 99 = × 100 − × 1",
+            `${n} × 100 = ${fmt(n * 100)}`,
+            `${fmt(n * 100)} − ${n} = ${fmt(n * 99)}`,
+          ],
+        };
       }
       const n = r(12, 49);
-      return { prompt: order(n, 19), answer: n * 19, steps: ["× 19 = × 20 − × 1", `${n} × 20 = ${fmt(n * 20)}`, `${fmt(n * 20)} − ${n} = ${fmt(n * 19)}`] };
+      return {
+        prompt: order(n, 19),
+        answer: n * 19,
+        steps: ["× 19 = × 20 − × 1", `${n} × 20 = ${fmt(n * 20)}`, `${fmt(n * 20)} − ${n} = ${fmt(n * 19)}`],
+      };
     },
   },
   {
@@ -315,7 +391,11 @@ export const TECHNIQUES = [
         "Three digits (abc): a, a + b, b + c, c.",
         "If a middle sum is 10 or more, keep the ones digit and carry 1 to the left.",
       ],
-      example: { prompt: "78 × 11", steps: ["Outer digits: 7 _ 8", "Middle: 7 + 8 = 15", "Write 5, carry 1 onto the 7 → 858"], answer: "858" },
+      example: {
+        prompt: "78 × 11",
+        steps: ["Outer digits: 7 _ 8", "Middle: 7 + 8 = 15", "Write 5, carry 1 onto the 7 → 858"],
+        answer: "858",
+      },
       why: "n × 11 = n × 10 + n. Shifting n one place left and adding it to itself lines each digit up with its neighbour.",
       tips: [
         "Check: the answer to a two-digit × 11 always starts with the first digit (or one more, if it carried).",
@@ -336,10 +416,15 @@ export const TECHNIQUES = [
           steps:
             s < 10
               ? [`Outer digits: ${d[0]} _ ${d[1]}`, `Middle: ${d[0]} + ${d[1]} = ${s}`, `→ ${ans}`]
-              : [`Outer digits: ${d[0]} _ ${d[1]}`, `Middle: ${d[0]} + ${d[1]} = ${s}`, `Write ${s % 10}, carry 1 onto the ${d[0]} → ${fmt(ans)}`],
+              : [
+                  `Outer digits: ${d[0]} _ ${d[1]}`,
+                  `Middle: ${d[0]} + ${d[1]} = ${s}`,
+                  `Write ${s % 10}, carry 1 onto the ${d[0]} → ${fmt(ans)}`,
+                ],
         };
       }
-      const s1 = d[0] + d[1], s2 = d[1] + d[2];
+      const s1 = d[0] + d[1],
+        s2 = d[1] + d[2];
       return {
         prompt: order(n, 11),
         answer: ans,
@@ -366,14 +451,20 @@ export const TECHNIQUES = [
         "Multiply by the ones: 34 × 7 = 238.",
         "Add, left to right: 680 + 238 = 918.",
       ],
-      example: { prompt: "34 × 27", steps: ["Split 27 into 20 + 7", "34 × 20 = 680", "34 × 7 = 238", "680 + 238 = 918"], answer: "918" },
+      example: {
+        prompt: "34 × 27",
+        steps: ["Split 27 into 20 + 7", "34 × 20 = 680", "34 × 7 = 238", "680 + 238 = 918"],
+        answer: "918",
+      },
       why: "Distributive law: 34 × 27 = 34 × (20 + 7) = 34 × 20 + 34 × 7.",
       tips: [
         "Before splitting, look for a faster route: near a round number (compensation), ends in 5 (double/halve), equal distance from a midpoint (difference of squares).",
         "Split the number whose ones digit is smaller; that product is easier.",
         "34 × 7 itself is 30 × 7 + 4 × 7 = 210 + 28.",
       ],
-      watch: ["Holding the first product while working the second is the hard part. Say it once out loud, then add the second product to it straight away."],
+      watch: [
+        "Holding the first product while working the second is the hard part. Say it once out loud, then add the second product to it straight away.",
+      ],
     },
     gen() {
       let a, b;
@@ -382,11 +473,17 @@ export const TECHNIQUES = [
         b = r(13, 89);
       } while (a % 10 === 0 || b % 10 === 0 || a % 10 === 1 || b % 10 === 1 || a === b);
       const [x, y] = b % 10 <= a % 10 ? [a, b] : [b, a];
-      const yt = Math.floor(y / 10) * 10, yo = y % 10;
+      const yt = Math.floor(y / 10) * 10,
+        yo = y % 10;
       return {
         prompt: `${a} × ${b}`,
         answer: a * b,
-        steps: [`Split ${y} into ${yt} + ${yo}`, `${x} × ${yt} = ${fmt(x * yt)}`, `${x} × ${yo} = ${x * yo}`, `${fmt(x * yt)} + ${x * yo} = ${fmt(a * b)}`],
+        steps: [
+          `Split ${y} into ${yt} + ${yo}`,
+          `${x} × ${yt} = ${fmt(x * yt)}`,
+          `${x} × ${yo} = ${x * yo}`,
+          `${fmt(x * yt)} + ${x * yo} = ${fmt(a * b)}`,
+        ],
       };
     },
   },
@@ -401,7 +498,11 @@ export const TECHNIQUES = [
     lesson: {
       idea: "For any number ending in 5, take the digits in front of the 5, multiply by the next number up, and write 25 on the end.",
       steps: ["Drop the 5: 65 → 6.", "Multiply by the next number up: 6 × 7 = 42.", "Tack on 25: 4,225."],
-      example: { prompt: "65²", steps: ["Take 6, times the next number up: 6 × 7 = 42", "Tack on 25 → 4,225"], answer: "4,225" },
+      example: {
+        prompt: "65²",
+        steps: ["Take 6, times the next number up: 6 × 7 = 42", "Tack on 25 → 4,225"],
+        answer: "4,225",
+      },
       why: "(10n + 5)² = 100n² + 100n + 25 = 100 × n(n + 1) + 25.",
       tips: [
         "Works past 100: 115² → 11 × 12 = 132 → 13,225.",
@@ -413,7 +514,14 @@ export const TECHNIQUES = [
     gen() {
       const k = chance(0.85) ? r(1, 9) : r(10, 12);
       const n = 10 * k + 5;
-      return { prompt: `${n}²`, answer: n * n, steps: [`Take ${k}, times the next number up: ${k} × ${k + 1} = ${k * (k + 1)}`, `Tack on 25 → ${fmt(n * n)}`] };
+      return {
+        prompt: `${n}²`,
+        answer: n * n,
+        steps: [
+          `Take ${k}, times the next number up: ${k} × ${k + 1} = ${k * (k + 1)}`,
+          `Tack on 25 → ${fmt(n * n)}`,
+        ],
+      };
     },
   },
   {
@@ -430,7 +538,11 @@ export const TECHNIQUES = [
         "Last two digits: 3² = 9, written 09.",
         "Put them together: 2,209.",
       ],
-      example: { prompt: "47²", steps: ["47 is 50 − 3", "25 − 3 = 22 (hundreds)", "3² = 9 → 09", "22 | 09 → 2,209"], answer: "2,209" },
+      example: {
+        prompt: "47²",
+        steps: ["47 is 50 − 3", "25 − 3 = 22 (hundreds)", "3² = 9 → 09", "22 | 09 → 2,209"],
+        answer: "2,209",
+      },
       why: "(50 + d)² = 2,500 + 100d + d² = 100 × (25 + d) + d².",
       tips: ["56² → 25 + 6 = 31, 6² = 36 → 3,136.", "Range 41 to 59 keeps d² to two digits."],
       watch: ["Always write d² as two digits: 3² is 09, so 47² is 2,209, not 229."],
@@ -439,11 +551,17 @@ export const TECHNIQUES = [
       let d;
       do d = r(-9, 9);
       while (d === 0);
-      const n = 50 + d, a = Math.abs(d);
+      const n = 50 + d,
+        a = Math.abs(d);
       return {
         prompt: `${n}²`,
         answer: n * n,
-        steps: [`${n} is 50 ${sign(d)} ${a}`, `25 ${sign(d)} ${a} = ${25 + d} (hundreds)`, `${a}² = ${a * a} → ${pad2(a * a)}`, `${25 + d} | ${pad2(a * a)} → ${fmt(n * n)}`],
+        steps: [
+          `${n} is 50 ${sign(d)} ${a}`,
+          `25 ${sign(d)} ${a} = ${25 + d} (hundreds)`,
+          `${a}² = ${a * a} → ${pad2(a * a)}`,
+          `${25 + d} | ${pad2(a * a)} → ${fmt(n * n)}`,
+        ],
       };
     },
   },
@@ -461,7 +579,11 @@ export const TECHNIQUES = [
         "Back: 3² = 09.",
         "Together: 9,409.",
       ],
-      example: { prompt: "104²", steps: ["104 is 100 + 4", "104 + 4 = 108", "4² = 16", "108 | 16 → 10,816"], answer: "10,816" },
+      example: {
+        prompt: "104²",
+        steps: ["104 is 100 + 4", "104 + 4 = 108", "4² = 16", "108 | 16 → 10,816"],
+        answer: "10,816",
+      },
       why: "(100 + d)² = 10,000 + 200d + d² = 100 × (100 + 2d) + d², and 100 + 2d is just the number plus d again.",
       tips: [
         "If d² has three digits, carry: 88² → 88 − 12 = 76, 12² = 144 → 7,600 + 144 = 7,744.",
@@ -473,7 +595,9 @@ export const TECHNIQUES = [
       let d;
       do d = r(-12, 12);
       while (d === 0);
-      const n = 100 + d, a = Math.abs(d), sq = a * a;
+      const n = 100 + d,
+        a = Math.abs(d),
+        sq = a * a;
       return {
         prompt: `${n}²`,
         answer: n * n,
@@ -481,7 +605,9 @@ export const TECHNIQUES = [
           `${n} is 100 ${sign(d)} ${a}`,
           `${n} ${sign(d)} ${a} = ${n + d}`,
           `${a}² = ${sq}`,
-          sq < 100 ? `${n + d} | ${pad2(sq)} → ${fmt(n * n)}` : `${n + d} | ${sq}: the 1 carries → ${fmt((n + d) * 100)} + ${sq} = ${fmt(n * n)}`,
+          sq < 100
+            ? `${n + d} | ${pad2(sq)} → ${fmt(n * n)}`
+            : `${n + d} | ${sq}: the 1 carries → ${fmt((n + d) * 100)} + ${sq} = ${fmt(n * n)}`,
         ],
       };
     },
@@ -494,8 +620,17 @@ export const TECHNIQUES = [
     target: 10,
     lesson: {
       idea: "When two numbers sit the same distance either side of an easy number, their product is that number squared minus the distance squared.",
-      steps: ["Find the midpoint: 47 and 53 sit around 50.", "Distance from the midpoint: 3.", "Square both: 2,500 and 9.", "Subtract: 2,491."],
-      example: { prompt: "47 × 53", steps: ["They sit 3 either side of 50", "50² = 2,500", "3² = 9", "2,500 − 9 = 2,491"], answer: "2,491" },
+      steps: [
+        "Find the midpoint: 47 and 53 sit around 50.",
+        "Distance from the midpoint: 3.",
+        "Square both: 2,500 and 9.",
+        "Subtract: 2,491.",
+      ],
+      example: {
+        prompt: "47 × 53",
+        steps: ["They sit 3 either side of 50", "50² = 2,500", "3² = 9", "2,500 − 9 = 2,491"],
+        answer: "2,491",
+      },
       why: "(m − d)(m + d) = m² − d².",
       tips: [
         "Midpoints ending in 5 work too, using the squares-ending-in-5 trick: 32 × 38 = 35² − 3² = 1,225 − 9 = 1,216.",
@@ -506,11 +641,17 @@ export const TECHNIQUES = [
     gen() {
       const m = pick([20, 30, 40, 50, 60, 70, 80, 90, 25, 35, 45, 55]);
       const d = r(1, m <= 25 ? 4 : 6);
-      const a = m - d, b = m + d;
+      const a = m - d,
+        b = m + d;
       return {
         prompt: chance(0.5) ? `${a} × ${b}` : `${b} × ${a}`,
         answer: a * b,
-        steps: [`They sit ${d} either side of ${m}`, `${m}² = ${fmt(m * m)}`, `${d}² = ${d * d}`, `${fmt(m * m)} − ${d * d} = ${fmt(a * b)}`],
+        steps: [
+          `They sit ${d} either side of ${m}`,
+          `${m}² = ${fmt(m * m)}`,
+          `${d}² = ${d * d}`,
+          `${fmt(m * m)} − ${d * d} = ${fmt(a * b)}`,
+        ],
       };
     },
   },
@@ -530,7 +671,11 @@ export const TECHNIQUES = [
         "Combine: 15% = 10% + 5% = 39. 30% = 3 × 10%. 45% = 4 × 10% + 5%.",
         "Stuck? Flip it: 8% of 25 = 25% of 8 = 2.",
       ],
-      example: { prompt: "35% of 80", steps: ["10% of 80 = 8", "30% = 3 × 8 = 24", "5% = half of 10% = 4", "35% = 24 + 4 = 28"], answer: "28" },
+      example: {
+        prompt: "35% of 80",
+        steps: ["10% of 80 = 8", "30% = 3 × 8 = 24", "5% = half of 10% = 4", "35% = 24 + 4 = 28"],
+        answer: "28",
+      },
       why: "Percent means per hundred: x% of y = x × y ÷ 100, which is symmetric in x and y.",
       tips: [
         "25% = ÷ 4, 50% = ÷ 2, 75% = ÷ 4 × 3, 20% = ÷ 5.",
@@ -547,7 +692,11 @@ export const TECHNIQUES = [
         return {
           prompt: `${p}% of ${base}`,
           answer: ans,
-          steps: ["x% of y = y% of x", `${p}% of ${base} = ${base}% of ${p}`, `${base}% of ${p} = ${p} ÷ ${100 / base} = ${ans}`],
+          steps: [
+            "x% of y = y% of x",
+            `${p}% of ${base} = ${base}% of ${p}`,
+            `${base}% of ${p} = ${p} ÷ ${100 / base} = ${ans}`,
+          ],
         };
       }
       const p = pick([5, 10, 15, 20, 25, 30, 35, 40, 45, 60, 70, 75]);
@@ -558,10 +707,15 @@ export const TECHNIQUES = [
         return {
           prompt: `${p}% of ${fmt(base)}`,
           answer: ans,
-          steps: p === 25 ? ["25% = a quarter", `${fmt(base)} ÷ 4 = ${fmt(q)}`] : ["75% = three quarters", `A quarter: ${fmt(base)} ÷ 4 = ${fmt(q)}`, `× 3 = ${fmt(ans)}`],
+          steps:
+            p === 25
+              ? ["25% = a quarter", `${fmt(base)} ÷ 4 = ${fmt(q)}`]
+              : ["75% = three quarters", `A quarter: ${fmt(base)} ÷ 4 = ${fmt(q)}`, `× 3 = ${fmt(ans)}`],
         };
       }
-      const ten = base / 10, k = Math.floor(p / 10), five = p % 10 === 5;
+      const ten = base / 10,
+        k = Math.floor(p / 10),
+        five = p % 10 === 5;
       const steps = [`10% of ${fmt(base)} = ${fmt(ten)}`];
       if (k > 1) steps.push(`${k * 10}% = ${k} × ${fmt(ten)} = ${fmt(k * ten)}`);
       if (five) {
@@ -585,7 +739,11 @@ export const TECHNIQUES = [
         "15%: 10% + half of 10%. 18%: 20% − 2% (2% is 10% ÷ 5).",
         "Splitting: break the total into pieces that divide evenly, or halve twice for 4 ways.",
       ],
-      example: { prompt: "18% tip on $54.00", steps: ["20% = $10.80", "2% = 10% ÷ 5 = $1.08", "$10.80 − $1.08 = $9.72"], answer: "$9.72" },
+      example: {
+        prompt: "18% tip on $54.00",
+        steps: ["20% = $10.80", "2% = 10% ÷ 5 = $1.08", "$10.80 − $1.08 = $9.72"],
+        answer: "$9.72",
+      },
       why: "Tips are percentages, and percentages are built from 10%. Splitting a total into round chunks is the distributive law: (90 + 20.70) ÷ 3 = 30 + 6.90.",
       tips: [
         "Round the bill first if you only need a fair tip: $67.40 → about $67 → $13.40.",
@@ -607,22 +765,32 @@ export const TECHNIQUES = [
       }
       if (roll < 0.45) {
         const bill = r(10, 150) * 100 + pick([0, 20, 40, 60, 80]);
-        const ten = bill / 10, five = bill / 20;
+        const ten = bill / 10,
+          five = bill / 20;
         return {
           prompt: `15% tip on ${money(bill)}`,
           answer: (ten + five) / 100,
           kind: "money",
-          steps: [`10% = ${money(ten)}`, `5% = half of that = ${money(five)}`, `${money(ten)} + ${money(five)} = ${money(ten + five)}`],
+          steps: [
+            `10% = ${money(ten)}`,
+            `5% = half of that = ${money(five)}`,
+            `${money(ten)} + ${money(five)} = ${money(ten + five)}`,
+          ],
         };
       }
       if (roll < 0.6) {
         const bill = r(20, 150) * 100;
-        const twenty = bill / 5, two = bill / 50;
+        const twenty = bill / 5,
+          two = bill / 50;
         return {
           prompt: `18% tip on ${money(bill)}`,
           answer: (twenty - two) / 100,
           kind: "money",
-          steps: [`20% = ${money(twenty)}`, `2% = 10% ÷ 5 = ${money(two)}`, `${money(twenty)} − ${money(two)} = ${money(twenty - two)}`],
+          steps: [
+            `20% = ${money(twenty)}`,
+            `2% = 10% ÷ 5 = ${money(two)}`,
+            `${money(twenty)} − ${money(two)} = ${money(twenty - two)}`,
+          ],
         };
       }
       if (roll < 0.85) {
@@ -630,25 +798,37 @@ export const TECHNIQUES = [
         const per = r(8, 60) * 100 + r(0, 19) * 5;
         const total = per * n;
         let steps;
-        if (n === 4) steps = ["4 ways = halve twice", `Half: ${money(total / 2)}`, `Half again: ${money(per)}`];
+        if (n === 4)
+          steps = ["4 ways = halve twice", `Half: ${money(total / 2)}`, `Half again: ${money(per)}`];
         else if (n === 2) steps = [`Half of ${money(total)} = ${money(per)}`];
         else {
           const big = Math.floor(total / (n * 1000)) * n * 1000;
           const rest = total - big;
           steps = big
-            ? [`Break it up: ${money(big)} + ${money(rest)}`, `${money(big)} ÷ ${n} = ${money(big / n)}`, `${money(rest)} ÷ ${n} = ${money(rest / n)}`, `${money(big / n)} + ${money(rest / n)} = ${money(per)}`]
+            ? [
+                `Break it up: ${money(big)} + ${money(rest)}`,
+                `${money(big)} ÷ ${n} = ${money(big / n)}`,
+                `${money(rest)} ÷ ${n} = ${money(rest / n)}`,
+                `${money(big / n)} + ${money(rest / n)} = ${money(per)}`,
+              ]
             : [`${money(total)} ÷ ${n} = ${money(per)}`];
         }
         return { prompt: `Split ${money(total)} ${n} ways`, answer: per / 100, kind: "money", steps };
       }
       const D = r(40, 200);
       const n = pick([2, 4]);
-      const bill = D * 100, tip = bill / 5, total = bill + tip;
+      const bill = D * 100,
+        tip = bill / 5,
+        total = bill + tip;
       return {
         prompt: `${money(bill)} bill + 20% tip, split ${n} ways`,
         answer: total / n / 100,
         kind: "money",
-        steps: [`Tip: 20% of ${money(bill)} = ${money(tip)}`, `Total: ${money(total)}`, `÷ ${n} = ${money(total / n)}`],
+        steps: [
+          `Tip: 20% of ${money(bill)} = ${money(tip)}`,
+          `Total: ${money(total)}`,
+          `÷ ${n} = ${money(total / n)}`,
+        ],
       };
     },
   },
@@ -660,10 +840,22 @@ export const TECHNIQUES = [
     target: 8,
     lesson: {
       idea: "Dividing by 5, 25 or 50 is multiplying by 2, 4 or 2 and then dropping zeros. Dividing by 4 or 8 is halving two or three times.",
-      steps: ["÷ 5 = × 2, then ÷ 10.", "÷ 25 = × 4, then ÷ 100.", "÷ 50 = × 2, then ÷ 100.", "÷ 4 or ÷ 8: halve two or three times."],
-      example: { prompt: "1,700 ÷ 25", steps: ["÷ 25 = × 4 ÷ 100", "1,700 × 4 = 6,800", "÷ 100 = 68"], answer: "68" },
+      steps: [
+        "÷ 5 = × 2, then ÷ 10.",
+        "÷ 25 = × 4, then ÷ 100.",
+        "÷ 50 = × 2, then ÷ 100.",
+        "÷ 4 or ÷ 8: halve two or three times.",
+      ],
+      example: {
+        prompt: "1,700 ÷ 25",
+        steps: ["÷ 25 = × 4 ÷ 100", "1,700 × 4 = 6,800", "÷ 100 = 68"],
+        answer: "68",
+      },
       why: "5 = 10 ÷ 2, so ÷ 5 = ÷ 10 × 2. Same for 25 = 100 ÷ 4 and 50 = 100 ÷ 2.",
-      tips: ["÷ 5 gives a decimal for numbers not ending in 0 or 5: 437 ÷ 5 = 874 ÷ 10 = 87.4.", "Price per unit: $3.75 for 5 → 7.50 ÷ 10 = 75¢ each."],
+      tips: [
+        "÷ 5 gives a decimal for numbers not ending in 0 or 5: 437 ÷ 5 = 874 ÷ 10 = 87.4.",
+        "Price per unit: $3.75 for 5 → 7.50 ÷ 10 = 75¢ each.",
+      ],
       watch: ["Halve carefully on odd steps: 196 → 98 → 49 → 24.5."],
     },
     gen() {
@@ -675,18 +867,37 @@ export const TECHNIQUES = [
           while (x % 5 === 0);
         } else x = 5 * r(12, 199);
         const ans = (x * 2) / 10;
-        return { prompt: `${fmt(x)} ÷ 5`, answer: ans, steps: ["÷ 5 = × 2, then ÷ 10", `${fmt(x)} × 2 = ${fmt(x * 2)}`, `÷ 10 = ${fmt(ans)}`] };
+        return {
+          prompt: `${fmt(x)} ÷ 5`,
+          answer: ans,
+          steps: ["÷ 5 = × 2, then ÷ 10", `${fmt(x)} × 2 = ${fmt(x * 2)}`, `÷ 10 = ${fmt(ans)}`],
+        };
       }
       if (roll < 0.6) {
-        const q = r(4, 99), x = 25 * q;
-        return { prompt: `${fmt(x)} ÷ 25`, answer: q, steps: ["÷ 25 = × 4, then ÷ 100", `${fmt(x)} × 4 = ${fmt(x * 4)}`, `÷ 100 = ${q}`] };
+        const q = r(4, 99),
+          x = 25 * q;
+        return {
+          prompt: `${fmt(x)} ÷ 25`,
+          answer: q,
+          steps: ["÷ 25 = × 4, then ÷ 100", `${fmt(x)} × 4 = ${fmt(x * 4)}`, `÷ 100 = ${q}`],
+        };
       }
       if (roll < 0.75) {
-        const q = r(3, 99), x = 50 * q;
-        return { prompt: `${fmt(x)} ÷ 50`, answer: q, steps: ["÷ 50 = × 2, then ÷ 100", `${fmt(x)} × 2 = ${fmt(x * 2)}`, `÷ 100 = ${q}`] };
+        const q = r(3, 99),
+          x = 50 * q;
+        return {
+          prompt: `${fmt(x)} ÷ 50`,
+          answer: q,
+          steps: ["÷ 50 = × 2, then ÷ 100", `${fmt(x)} × 2 = ${fmt(x * 2)}`, `÷ 100 = ${q}`],
+        };
       }
-      const q = r(13, 125), x = 8 * q;
-      return { prompt: `${fmt(x)} ÷ 8`, answer: q, steps: ["÷ 8 = halve three times", `${fmt(x)} → ${fmt(x / 2)} → ${fmt(x / 4)} → ${q}`] };
+      const q = r(13, 125),
+        x = 8 * q;
+      return {
+        prompt: `${fmt(x)} ÷ 8`,
+        answer: q,
+        steps: ["÷ 8 = halve three times", `${fmt(x)} → ${fmt(x / 2)} → ${fmt(x / 4)} → ${q}`],
+      };
     },
   },
   {
@@ -702,7 +913,11 @@ export const TECHNIQUES = [
         "Do the easy problem: 400 × 40 = 16,000.",
         "Sanity-check the direction: one rounded up, one down, so they roughly cancel.",
       ],
-      example: { prompt: "Estimate 387 × 42", steps: ["387 ≈ 400, 42 ≈ 40", "400 × 40 = 16,000", "Exact: 16,254, so 16,000 is well within 10%"], answer: "≈ 16,000" },
+      example: {
+        prompt: "Estimate 387 × 42",
+        steps: ["387 ≈ 400, 42 ≈ 40", "400 × 40 = 16,000", "Exact: 16,254, so 16,000 is well within 10%"],
+        answer: "≈ 16,000",
+      },
       why: "Rounding a number by a few percent moves the answer by about the same few percent. Rounding one factor up and the other down cancels much of the error.",
       tips: [
         "For division, round to numbers that divide cleanly: 4,870 ÷ 23 ≈ 4,800 ÷ 24 = 200.",
@@ -741,7 +956,12 @@ export const TECHNIQUES = [
           prompt: `Estimate ${fmt(a)} ÷ ${b}`,
           answer: a / b,
           kind: "estimate",
-          steps: [`${b} ≈ ${fb}`, `${fmt(a)} ≈ ${fmt(fa)}, which ${fb} divides evenly`, `${fmt(fa)} ÷ ${fb} = ${fmt(fa / fb)}`, `Exact: ${fmt(Math.round((a / b) * 10) / 10)}`],
+          steps: [
+            `${b} ≈ ${fb}`,
+            `${fmt(a)} ≈ ${fmt(fa)}, which ${fb} divides evenly`,
+            `${fmt(fa)} ÷ ${fb} = ${fmt(fa / fb)}`,
+            `Exact: ${fmt(Math.round((a / b) * 10) / 10)}`,
+          ],
         };
       }
       const prices = Array.from({ length: 5 }, () => r(149, 2499));
@@ -761,14 +981,17 @@ export const TECHNIQUES = [
 export const BY_ID = Object.fromEntries(TECHNIQUES.map((t) => [t.id, t]));
 
 export function parseAnswer(text) {
-  const cleaned = String(text).replace(/[$,%\s]/g, "").replace(/^≈/, "");
+  const cleaned = String(text)
+    .replace(/[$,%\s]/g, "")
+    .replace(/^≈/, "");
   if (cleaned === "" || !/^-?\d*\.?\d+$/.test(cleaned)) return null;
   return Number(cleaned);
 }
 
 export function isCorrect(problem, value) {
   if (value == null) return false;
-  if (problem.kind === "estimate") return Math.abs(value - problem.answer) / Math.abs(problem.answer) <= ESTIMATE_TOLERANCE;
+  if (problem.kind === "estimate")
+    return Math.abs(value - problem.answer) / Math.abs(problem.answer) <= ESTIMATE_TOLERANCE;
   if (problem.kind === "money") return Math.abs(value - problem.answer) < 0.005;
   return Math.abs(value - problem.answer) < 1e-9;
 }

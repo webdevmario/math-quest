@@ -29,8 +29,7 @@ export default function Progress() {
     const file = e.target.files[0];
     if (!file) return;
     try {
-      importJSON(await file.text());
-      setMsg("Imported.");
+      setMsg(importJSON(await file.text()) ? "Imported." : "Imported, but only until you close this page.");
     } catch (err) {
       setMsg(`Couldn't import: ${err.message}`);
     }
@@ -38,7 +37,11 @@ export default function Progress() {
   };
 
   const doReset = () => {
-    if (confirm("Delete all Math Quest progress on this device? This can't be undone (export first if you want a copy).")) {
+    if (
+      confirm(
+        "Delete all Math Quest progress on this device? This can't be undone (export first if you want a copy).",
+      )
+    ) {
       resetAll();
       setMsg("Progress cleared.");
     }
@@ -114,8 +117,9 @@ export default function Progress() {
         </div>
       ))}
       <p className="muted small">
-        Status uses your last 20 answers per technique. Solid: 90%+ right and a median time at or under the target. Needs
-        work: under 75% right, or slower than 1.5× the target. Answers that used a hint don't count as right.
+        Status uses your last 20 answers per technique. Solid: 90%+ right and a median time at or under the
+        target. Needs work: under 75% right, or slower than 1.5× the target. Answers that used a hint don't
+        count as right.
       </p>
 
       {sessions.length > 0 && (
@@ -125,8 +129,10 @@ export default function Progress() {
             <tbody>
               {sessions.map((s) => (
                 <tr key={s.id}>
-                  <td className="muted small">{new Date(s.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</td>
-                  <td>{s.kind === "technique" ? BY_ID[s.tech]?.name ?? s.tech : KIND[s.kind]}</td>
+                  <td className="muted small">
+                    {new Date(s.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                  </td>
+                  <td>{s.kind === "technique" ? (BY_ID[s.tech]?.name ?? s.tech) : KIND[s.kind]}</td>
                   <td className="num">
                     {s.correct}/{s.n}
                   </td>
@@ -141,8 +147,8 @@ export default function Progress() {
       <div className="card">
         <h2>Your data</h2>
         <p className="muted small">
-          Progress is saved in this browser only. Your phone and your computer keep separate histories; export here and import
-          there to move it.
+          Progress is saved in this browser only. Your phone and your computer keep separate histories; export
+          here and import there to move it.
         </p>
         <div className="row">
           <button className="btn" onClick={doExport}>
@@ -156,7 +162,9 @@ export default function Progress() {
           </button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
         </div>
-        {msg && <p className="small">{msg}</p>}
+        <p className="small" role="status">
+          {msg}
+        </p>
       </div>
     </div>
   );
